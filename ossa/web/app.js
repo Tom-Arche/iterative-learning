@@ -253,21 +253,23 @@ const Home = {
         <div class="o-card o-card-play">
           <div class="o-card-head"><span class="o-card-ico">${I_PLAY}</span><div><div class="o-kicker">Play</div><h2>Explore a world yourself</h2></div></div>
           <p>Every world follows the same kinds of laws, but the details are hidden and different in each one.</p>
-          <div class="o-label">World</div>
-          <div class="o-row" id="o-worlds"><button class="o-pill on" data-w="random">A new world</button><button class="o-pill" data-w="0">The original, from the paper</button><input id="o-wnum" type="number" min="0" placeholder="World #"></div>
-          <div class="o-label">Length</div>
-          <div class="o-row" id="o-days">${[1, 3, 7, 14].map(d => `<button class="o-pill ${d === 3 ? "on" : ""}" data-d="${d}">${d} day${d > 1 ? "s" : ""}${d === 14 ? " (as the AI had)" : ""}</button>`).join("")}<input id="o-dnum" type="number" min="1" max="60" placeholder="Custom days"></div>
-          <button class="o-btn primary" id="o-start" disabled>Enter the world</button>
-          <button class="o-btn ghost small" id="o-help1" style="margin-left:8px">How to play</button>
+          <div class="o-field"><div class="o-label">World</div>
+            <div class="o-row" id="o-worlds"><button class="o-pill on" data-w="random">A new world</button><button class="o-pill" data-w="0">The original, from the paper</button><input id="o-wnum" type="number" min="0" placeholder="World #"></div></div>
+          <div class="o-field"><div class="o-label">Length</div>
+            <div class="o-row" id="o-days">${[1, 3, 7, 14].map(d => `<button class="o-pill ${d === 3 ? "on" : ""}" data-d="${d}">${d} day${d > 1 ? "s" : ""}</button>`).join("")}<input id="o-dnum" type="number" min="1" max="60" placeholder="Custom days"></div>
+            <div class="o-muted" style="margin-top:8px">The AI agents in the paper had 14 days.</div></div>
+          <div class="o-actions"><button class="o-btn primary" id="o-start" disabled>Enter the world</button><button class="o-btn ghost" id="o-help1">${I_HELP} How to play</button></div>
           <div class="o-status" id="o-status"><span class="dot"></span>Loading...</div>
         </div>
         <div class="o-card o-card-watch">
           <div class="o-card-head"><span class="o-card-ico">${I_EYE}</span><div><div class="o-kicker">Watch</div><h2>Watch an AI agent explore</h2></div></div>
           <p>See an agent predict, act and take notes in the same visual world. These are the real runs from the paper.</p>
-          <div class="o-replays" id="o-replays">${REPLAYS.map(r => `<div class="o-replay" data-r="${r.id}"><div><b>${esc(r.title)}</b><span>${esc(r.sub)}</span></div><span>▶</span></div>`).join("")}</div>
+          <div class="o-replays" id="o-replays">${REPLAYS.map(r => `<div class="o-replay" data-r="${r.id}"><span class="o-ri">▶</span><div><b>${esc(r.title)}</b><span>${esc(r.sub)}</span></div></div>`).join("")}</div>
           <div id="o-mine"></div>
-          <div class="o-watchbox"><input id="o-watchid" placeholder="Paste a live link or run id to watch"><button class="o-btn ghost small" id="o-watchgo">Watch</button></div>
-          <div class="o-status"><a href="#" id="o-help2">Connect your own agent</a></div>
+          <div class="o-divider"></div>
+          <div class="o-label" style="margin-bottom:8px">Watch a live run</div>
+          <div class="o-watchbox"><input id="o-watchid" placeholder="Paste a live link or run id"><button class="o-btn ghost" id="o-watchgo">Watch</button></div>
+          <div class="o-status"><a href="#" id="o-help2">How to connect your own agent</a></div>
         </div>
       </div></div>`;
     $$("#o-worlds .o-pill").forEach(b => b.onclick = () => { $$("#o-worlds .o-pill").forEach(x => x.classList.remove("on")); b.classList.add("on"); this.worldChoice = b.dataset.w; $("#o-wnum").value = ""; });
@@ -295,7 +297,7 @@ const Home = {
       const r = await (await fetch(CFG.runsApi, { cache: "no-store" })).json();
       if (!r.runs || !r.runs.length) return;
       $("#o-mine").innerHTML = `<div class="o-label" style="margin:16px 0 8px">Your runs on this computer</div><div class="o-replays">${r.runs.slice(0, 12).map(x =>
-        `<div class="o-replay" data-l="${esc(x.id)}"><div><b>${esc(x.id)}</b><span>World ${x.world} · ${x.actions} actions · ${esc(x.protocol || "")}${x.model ? " · " + esc(x.model) : ""}${x.done ? " · finished" : " · in progress"}</span></div><span>▶</span></div>`).join("")}</div>`;
+        `<div class="o-replay" data-l="${esc(x.id)}"><span class="o-ri">▶</span><div><b>${esc(x.id)}</b><span>World ${x.world} · ${x.actions} actions · ${esc(x.protocol || "")}${x.model ? " · " + esc(x.model) : ""}${x.done ? " · finished" : " · in progress"}</span></div></div>`).join("")}</div>`;
       $$("[data-l]").forEach(e => e.onclick = () => Watch.open({ kind: "local", id: e.dataset.l }));
     } catch (e) { /* no runs api */ }
   },
@@ -610,7 +612,7 @@ const Watch = {
         <div class="left">${this.src.kind === "local" && this.meta.live_id ? `<a class="o-btn ghost small" target="_blank" href="${esc(CFG.liveSite)}/ossa?watch=${esc(this.meta.live_id)}">Open live on streetai.org</a>` : ""}
         <button class="o-btn ghost small" id="o-share">Copy link</button><button class="o-btn ghost small" id="o-helpbtn">${I_HELP} Help</button><button class="o-btn ghost small" id="o-menu">${I_MENU} Menu</button></div></div>
       <div class="o-main">
-        <div><div class="o-stage" id="o-stage"></div><div class="o-tray" id="o-tray"></div>
+        <div><div class="o-stage o-stage-watch" id="o-stage"></div><div class="o-tray" id="o-tray"></div>
           <div class="o-controls"><button class="o-btn ghost small" id="o-play">Pause</button>
             <select id="o-speed" class="o-pill">${[1, 4, 16, 64].map(s => `<option value="${s}" ${s === this.speed ? "selected" : ""}>${s}x</option>`).join("")}</select>
             <input type="range" id="o-seek" min="0" max="0" value="0"><span class="o-muted" id="o-pos"></span></div></div>
