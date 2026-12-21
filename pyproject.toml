@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ossa"
+version = "0.3.0"
+description = "A world with hidden laws of nature for testing how AI agents learn an unfamiliar environment"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+authors = [{name = "Tom Arche", email = "tomarche@streetai.org"}]
+dependencies = []
+
+[project.optional-dependencies]
+anthropic = ["anthropic"]
+openai = ["openai"]
+all = ["anthropic", "openai"]
+
+[project.scripts]
+ossa = "ossa.cli:main"
+
+[project.urls]
+Paper = "https://streetai.org/iterative_learning"
+Repository = "https://github.com/Tom-Arche/iterative-learning"
+
+[tool.setuptools]
+packages = ["ossa"]
