@@ -1,0 +1,372 @@
+{
+ "crafted": {
+  "vapor": 3,
+  "seeding": 1,
+  "keystone": 2,
+  "vonuish": 1,
+  "ember": 1,
+  "mellorzim": 1,
+  "vobethdor": 1,
+  "tiuxan": 1,
+  "somelso": 1,
+  "clear": 1
+ },
+ "defs": {
+  "vapor": [
+   null,
+   null,
+   0,
+   "A faint mist trapped in a flask."
+  ],
+  "mellorzim": [
+   "ru",
+   "calm",
+   3,
+   "A large substance, with an earthy smell."
+  ],
+  "seeding": [
+   "ru",
+   "calm",
+   4,
+   "A large living mass, constantly budding. It seems eager to grow around things."
+  ],
+  "vobethdor": [
+   "ru",
+   "wild",
+   3,
+   "A large substance, with an earthy smell. It trembles."
+  ],
+  "melvobeth": [
+   "ka",
+   "calm",
+   3,
+   "A large substance, warm to the touch."
+  ],
+  "ember": [
+   "ka",
+   "calm",
+   4,
+   "A glowing coal that gives off steady, endless heat."
+  ],
+  "gilishbeth": [
+   "lo",
+   "calm",
+   3,
+   "A large substance, glassy and cool."
+  ],
+  "clear": [
+   "lo",
+   "calm",
+   4,
+   "A flawless glassy lens. Looking through it, things show more than their surface."
+  ],
+  "keystone": [
+   null,
+   null,
+   0,
+   "A heavy three-colored stone. It hums, as if it fits somewhere."
+  ],
+  "tianso": [
+   "ze",
+   "calm",
+   2,
+   "A dense substance, pale grey."
+  ],
+  "vonuish": [
+   "ze",
+   "calm",
+   4,
+   "A very large substance, pale grey."
+  ],
+  "tiuxan": [
+   "ze",
+   "wild",
+   2,
+   "A dense substance, pale grey. It trembles."
+  ],
+  "somelso": [
+   "ze",
+   "wild",
+   4,
+   "A very large substance, pale grey. It trembles."
+  ]
+ },
+ "abilities": [
+  "heat",
+  "inspect"
+ ],
+ "vault": true,
+ "actions": 89,
+ "tried": [
+  [
+   "mere",
+   "tarn"
+  ],
+  [
+   "fen",
+   "tarn"
+  ],
+  [
+   "brisk",
+   "fen"
+  ],
+  [
+   "fen",
+   "obel"
+  ],
+  [
+   "pell",
+   "tarn"
+  ],
+  [
+   "mellorzim",
+   "tarn"
+  ],
+  [
+   "seeding",
+   "tarn"
+  ],
+  [
+   "seeding",
+   "vapor"
+  ],
+  [
+   "fen",
+   "mere"
+  ],
+  [
+   "fen",
+   "sil"
+  ],
+  [
+   "dulm",
+   "tarn"
+  ],
+  [
+   "brisk",
+   "dulm"
+  ],
+  [
+   "grisp",
+   "tarn"
+  ],
+  [
+   "tarn",
+   "vobethdor"
+  ],
+  [
+   "seeding",
+   "seeding"
+  ],
+  [
+   "mere",
+   "vosk"
+  ],
+  [
+   "vapor",
+   "vapor"
+  ],
+  [
+   "obel",
+   "tarn"
+  ],
+  [
+   "melvobeth",
+   "tarn"
+  ],
+  [
+   "mere",
+   "quon"
+  ],
+  [
+   "gilishbeth",
+   "mere"
+  ],
+  [
+   "clear",
+   "sil"
+  ],
+  [
+   "grisp",
+   "pell"
+  ],
+  [
+   "dulm",
+   "ember"
+  ],
+  [
+   "obel",
+   "obel"
+  ],
+  [
+   "ember",
+   "seeding"
+  ],
+  [
+   "ember",
+   "tarn"
+  ],
+  [
+   "clear",
+   "seeding"
+  ],
+  [
+   "clear",
+   "ember"
+  ],
+  [
+   "fen",
+   "mere",
+   "tarn"
+  ],
+  [
+   "clear",
+   "ember",
+   "seeding"
+  ],
+  [
+   "sil",
+   "zeph"
+  ],
+  [
+   "mere",
+   "zeph"
+  ],
+  [
+   "tarn",
+   "zarn"
+  ],
+  [
+   "brisk",
+   "zarn"
+  ],
+  [
+   "zarn",
+   "zeph"
+  ],
+  [
+   "pell",
+   "tianso"
+  ],
+  [
+   "zarn",
+   "zarn"
+  ],
+  [
+   "zeph",
+   "zeph"
+  ],
+  [
+   "tianso",
+   "tianso"
+  ],
+  [
+   "keystone",
+   "seeding"
+  ],
+  [
+   "keystone",
+   "vonuish"
+  ],
+  [
+   "keystone",
+   "keystone"
+  ],
+  [
+   "seeding",
+   "vonuish"
+  ],
+  [
+   "fen",
+   "vonuish"
+  ],
+  [
+   "keystone",
+   "vapor"
+  ],
+  [
+   "quon",
+   "quon"
+  ],
+  [
+   "clear",
+   "ember",
+   "vonuish"
+  ],
+  [
+   "ember",
+   "seeding",
+   "vonuish"
+  ],
+  [
+   "tarn",
+   "tarn",
+   "tarn"
+  ],
+  [
+   "sil",
+   "zarn"
+  ],
+  [
+   "ember",
+   "zarn"
+  ],
+  [
+   "clear",
+   "vapor"
+  ],
+  [
+   "obel",
+   "pell",
+   "quon"
+  ],
+  [
+   "keystone",
+   "zarn"
+  ],
+  [
+   "brisk",
+   "sil"
+  ],
+  [
+   "fen",
+   "vapor"
+  ],
+  [
+   "dulm",
+   "vapor"
+  ],
+  [
+   "tarn",
+   "vapor"
+  ],
+  [
+   "vapor",
+   "zeph"
+  ],
+  [
+   "clear",
+   "seeding",
+   "vonuish"
+  ],
+  [
+   "somelso",
+   "tarn"
+  ],
+  [
+   "keystone",
+   "somelso"
+  ],
+  [
+   "clear",
+   "somelso"
+  ],
+  [
+   "clear",
+   "ember",
+   "somelso"
+  ]
+ ],
+ "quiz": null,
+ "last": 1797419722.8829103
+}

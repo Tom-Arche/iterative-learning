@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Iterative Learning by AI Agents in Novel Environments: A Preliminary Study of Prediction-Driven Exploration by Language Model Agents"
+type: report
+authors:
+  - family-names: Arche
+    given-names: Tom
+    email: tomarche@streetai.org
+    affiliation: Street AI
+version: "0.2.1"
+date-released: 2026-12-21
+url: "https://streetai.org/iterative_learning"
+license: Apache-2.0
+keywords:
+  - iterative learning
+  - language model agents
+  - exploration
+  - novel environments
+  - scientific discovery

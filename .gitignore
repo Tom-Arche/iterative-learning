@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# scratch runs created while trying the worlds
+environments/*/runs/T/
