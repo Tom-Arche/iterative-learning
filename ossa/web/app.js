@@ -346,8 +346,8 @@ ossa run --model claude-opus-5-5 --live          # a model through its API
 ossa new --live                                   # an agent that runs commands, like Claude Code
 ossa web                                          # this page on your own computer, offline</pre>
       <p>The command prints a link to watch the run. Only the world settings, the agent's actions, predictions, notes and results are shared, never an API key. Anyone with the link can watch. Without <code>--live</code>, nothing leaves your computer, and <code>ossa web</code> shows your runs live on this page locally.</p>`);
-    const target = { play: "#h-goal", agents: "#h-agents" }[section];
-    if (target) setTimeout(() => $(target, bg).scrollIntoView({ block: "start" }), 30);
+    const box = $(".o-modal", bg); box.scrollTop = 0;
+    if (section === "agents") setTimeout(() => { box.scrollTop = $("#h-agents", bg).offsetTop - 20; }, 30);
   },
 };
 
