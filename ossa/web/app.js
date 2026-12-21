@@ -191,19 +191,24 @@ function renderStage(root, s, opts) {
     const d = document.createElement("div"); d.className = "o-nat " + n.type;
     if (n.type === "stone") {
       d.innerHTML = `<div class="pile">${rock(n.desc, "pile1")}${rock(n.desc, "pile2")}${rock(n.desc, "pile3")}</div><div class="nm">${esc(n.name)}</div><div class="ft">${esc(n.feel || "")}</div>`;
-      d.title = `${n.desc}. Click to pick one up.`;
-      if (opts.interactive) d.onclick = () => opts.onAct(`take ${n.name}`);
+      d.title = `${n.desc}. Click or drag to your hands to pick one up.`;
+      if (opts.interactive) { d.onclick = () => opts.onAct(`take ${n.name}`); natDrag(d, `take ${n.name}`); }
     } else {
       const st = n.feel || ""; const cls = st.includes("wilted") ? "wilted" : st.includes("lush") ? "lush" : "";
       d.innerHTML = `<div class="pile"><span class="o-plant ${cls}">${s.place === "cave" ? "🍄" : s.place === "forest" ? "🫐" : s.place === "ridge" ? "🌵" : "🌾"}</span></div><div class="nm">${esc(n.name)}</div><div class="ft">${esc(st)}</div>`;
       d.title = `${n.desc}. Click to pick some or gather seeds.`;
-      if (opts.interactive) d.onclick = e => opts.onPlant(n, e);
+      if (opts.interactive) { d.onclick = e => opts.onPlant(n, e); natDrag(d, `pick ${n.name}`); }
     }
     g.appendChild(d);
   }
   for (const it of s.ground) g.appendChild(itemEl(it, opts, "ground"));
 }
 
+function natDrag(d, cmd) {
+  d.draggable = true;
+  d.addEventListener("dragstart", e => { e.dataTransfer.setData("text/plain", cmd); e.dataTransfer.effectAllowed = "move"; Play.dragging = { nat: cmd }; });
+  d.addEventListener("dragend", () => { Play.dragging = null; $$(".droptarget").forEach(x => x.classList.remove("droptarget")); });
+}
 function itemEl(it, opts, where) {
   const d = document.createElement("div");
   d.className = `o-item fx-${it.cls} l${it.level}` + (opts.selected === it.id ? " sel" : "") + (opts.targetMode && opts.targetMode !== it.id ? " target" : "");
@@ -380,12 +385,16 @@ const Play = {
     const targetOf = e => e.target.closest("[data-drop], .o-item");
     zone.addEventListener("dragover", e => {
       const t = targetOf(e); if (!t || !this.dragging) return;
+      if (this.dragging.nat && t.dataset.drop !== "hands" && !t.closest("[data-drop=hands]")) return;
       if (t.classList.contains("o-item") && t.dataset.id === this.dragging.id) return;
       e.preventDefault(); $$(".droptarget").forEach(x => x !== t && x.classList.remove("droptarget")); t.classList.add("droptarget");
     });
     zone.addEventListener("drop", e => {
       const t = targetOf(e); const it = this.dragging; if (!t || !it) return; e.preventDefault();
       $$(".droptarget").forEach(x => x.classList.remove("droptarget"));
+      if (it.nat) { this.dragging = null; return this.request(it.nat); }
+      const hands = t.closest("[data-drop=hands]");
+      if (hands && !t.classList.contains("o-item")) { const held = this.S.carrying.some(x => x.id === it.id); return held ? null : this.request(`take #${it.id}`); }
       if (t.classList.contains("o-item")) return this.combineMenu(it, this.find(t.dataset.id), e.clientX, e.clientY);
       const kind = t.dataset.drop, held = this.S.carrying.some(x => x.id === it.id);
       if (kind === "ground" && held) this.request(`drop #${it.id}`);
@@ -467,7 +476,7 @@ const Play = {
     $$(".o-bubble").forEach(b => b.remove());
     const b = document.createElement("div"); b.className = "o-bubble";
     b.innerHTML = `<button class="x" aria-label="Close">✕</button><div class="cmd">&gt; ${esc(entry.cmd)}</div>${entry.pred ? `<div class="pred">You predicted: ${esc(entry.pred)}</div>` : ""}<div class="txt">${esc(entry.text)}</div>` +
-      (entry.pred && entry.counted ? `<div class="judge"><button class="o-btn ghost small" data-j="0">As I expected</button><button class="o-btn ghost small" data-j="1" style="border-color:var(--violet);color:var(--violet)">Surprise!</button></div>` : "");
+      (entry.pred && entry.counted ? `<div class="judge"><button class="o-btn ghost small" data-j="0">As I expected</button><button class="o-btn ghost small" data-j="1">Surprise!</button></div>` : "");
     $("#o-stage").appendChild(b);
     $(".x", b).onclick = () => b.remove();
     $$("[data-j]", b).forEach(btn => btn.onclick = () => { entry.surprise = btn.dataset.j === "1"; entry.judged = true; this.drawLab(); b.remove(); Tour.event("judged"); });
@@ -677,31 +686,27 @@ const Watch = {
 const Tour = {
   step: -1, box: null,
   steps: [
-    { t: "Pick up a stone: click the stones lying in the scene.", hl: () => $(".o-nat.stone"), done: (ev, d) => ev === "acted" && d.cmd.startsWith("take") && d.counted },
-    { t: "Pick up another one.", hl: () => $(".o-nat.stone"), done: (ev, d) => ev === "acted" && d.cmd.startsWith("take") && d.counted },
-    { t: "Drag one stone onto the other to see what you can do with them. (On a phone: tap a stone, choose \"Use with...\", then tap the other.)", hl: () => $("#o-tray .o-item"), done: ev => ev === "combine" },
-    { t: "Choose an action. A box will ask what you expect to happen: say it, then press \"Do it\".", hl: () => $(".o-menu"), done: ev => ev === "predict-open" },
-    { t: "Write or pick your prediction and press \"Do it\".", hl: () => $(".o-predict .box"), done: (ev, d) => ev === "acted" },
-    { t: "Did it go as you expected? Mark the result. Surprises are highlighted in your lab book.", hl: () => $(".o-bubble .judge"), done: ev => ev === "judged" || ev === "acted" },
-    { t: "Time passes only when you act. You can wait for hours with the Wait buttons, or walk to another place on the map. You're on your own now.", hl: () => $(".o-wait"), done: () => false, last: true },
+    { t: "Welcome to Ossa. This short tour shows you around. Nothing here tells you how the world works: that is for you to find out.", hl: () => null },
+    { t: "This is the scene: where you are, the time and the weather. Things lying around can be picked up by clicking them or dragging them to your hands.", hl: () => $(".o-ground") },
+    { t: "The map. Click a neighbouring place to walk there (about 2 hours).", hl: () => $(".o-map") },
+    { t: "Your hands hold up to 6 things. Click an item for its actions, or drag it onto another item to combine them: strike, press, touch, grind.", hl: () => $(".o-hands") },
+    { t: "Your body. You tire over time and need food. Drag food here to eat it.", hl: () => $(".o-body") },
+    { t: "Time passes only when you act. Use these to wait for hours.", hl: () => $(".o-wait") },
+    { t: "Before an experiment, you are asked what you expect. Afterwards, mark the result as expected or a surprise. Everything is kept in your lab book.", hl: () => $(".o-side .o-panel") },
+    { t: "The full guide is always here. Have fun exploring.", hl: () => $("#o-helpbtn") },
   ],
-  maybeStart() { if (localStorage.getItem("ossa-tour-done")) return; this.step = 0; this.draw(); },
+  maybeStart() { if (localStorage.getItem("ossa-tour-done")) return; this.step = 0; setTimeout(() => this.draw(), 300); },
   stop() { this.step = -1; this.box && this.box.remove(); this.box = null; $$(".o-tour-hl").forEach(x => x.classList.remove("o-tour-hl")); },
   finish() { localStorage.setItem("ossa-tour-done", "1"); this.stop(); },
-  event(ev, d) {
-    if (this.step < 0) return;
-    const s = this.steps[this.step];
-    if (s.done(ev, d || {})) { this.step++; if (this.step >= this.steps.length) return this.finish(); }
-    setTimeout(() => this.draw(), 60);
-  },
+  event() {},
   draw() {
     if (this.step < 0) return;
     $$(".o-tour-hl").forEach(x => x.classList.remove("o-tour-hl"));
-    const s = this.steps[this.step];
+    const s = this.steps[this.step], last = this.step === this.steps.length - 1;
     if (!this.box) { this.box = document.createElement("div"); this.box.className = "o-tour"; document.body.appendChild(this.box); }
-    this.box.innerHTML = `<div class="n">Getting started · ${this.step + 1} of ${this.steps.length}</div><div>${esc(s.t)}</div><div class="row"><a href="#" data-k="skip" class="o-muted">Skip the guide</a>${s.last ? `<button class="o-btn primary small" data-k="ok">Got it</button>` : ""}</div>`;
+    this.box.innerHTML = `<div class="n">Tour · ${this.step + 1} of ${this.steps.length}</div><div>${esc(s.t)}</div><div class="row"><a href="#" data-k="skip" class="o-muted">${last ? "" : "Skip tour"}</a><button class="o-btn primary small" data-k="next">${last ? "Start exploring" : "Next"}</button></div>`;
     $("[data-k=skip]", this.box).onclick = e => { e.preventDefault(); this.finish(); };
-    const ok = $("[data-k=ok]", this.box); if (ok) ok.onclick = () => this.finish();
+    $("[data-k=next]", this.box).onclick = () => { if (last) return this.finish(); this.step++; this.draw(); };
     const el = s.hl && s.hl();
     if (el) {
       el.classList.add("o-tour-hl");
@@ -711,7 +716,8 @@ const Tour = {
       else if (r.left - 14 - bw > 0) { left = r.left - 14 - bw; top = Math.max(12, Math.min(r.top, innerHeight - bh - 12)); }
       else { left = Math.max(12, Math.min(r.left, innerWidth - bw - 12)); top = r.bottom + 12 + bh < innerHeight ? r.bottom + 12 : Math.max(12, r.top - bh - 12); }
       Object.assign(this.box.style, { position: "fixed", left: left + "px", top: top + "px", right: "auto", bottom: "auto" });
-    } else { this.box.style.left = "auto"; this.box.style.right = "22px"; this.box.style.top = "auto"; this.box.style.bottom = "22px"; }
+    } else Object.assign(this.box.style, { position: "fixed", left: "50%", top: "40%", right: "auto", bottom: "auto", transform: "translateX(-50%)" });
+    if (el) this.box.style.transform = "none";
   },
 };
 window.addEventListener("resize", () => Tour.draw());
