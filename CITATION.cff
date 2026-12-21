@@ -8,6 +8,7 @@ authors:
     email: tomarche@streetai.org
     affiliation: Street AI
 version: "0.2.1"
+doi: 10.5281/zenodo.25493379
 date-released: 2026-12-21
 url: "https://streetai.org/iterative_learning"
 repository-code: "https://github.com/Tom-Arche/iterative-learning"
