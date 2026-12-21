@@ -24,6 +24,10 @@ const COLOURS = { "ash-white": "#d6d3cd", "moss-green": "#5f7f3a", "blue-grey": 
   amber: "#d99a2b", rust: "#a4472a", violet: "#7c5cbf", sand: "#cdb68a", charcoal: "#3a3a3f", copper: "#b87333", milky: "#e7e2d8",
   umber: "#6f4a2f", bone: "#e3dccb", olive: "#6b6b2e", plum: "#6d3b5d", grey: "#8a8f96", red: "#a3412f", pale: "#ddd6c8", black: "#26262b" };
 
+const I_HELP = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`;
+const I_MENU = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>`;
+const I_PLAY = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>`;
+const I_EYE = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -246,19 +250,19 @@ const Home = {
     stopWatch();
     APP.innerHTML = `<div class="o-home">
       <div class="o-home-grid">
-        <div class="o-card">
-          <h2>Explore a world yourself</h2>
+        <div class="o-card o-card-play">
+          <div class="o-card-head"><span class="o-card-ico">${I_PLAY}</span><div><div class="o-kicker">Play</div><h2>Explore a world yourself</h2></div></div>
           <p>Every world follows the same kinds of laws, but the details are hidden and different in each one.</p>
           <div class="o-label">World</div>
           <div class="o-row" id="o-worlds"><button class="o-pill on" data-w="random">A new world</button><button class="o-pill" data-w="0">The original, from the paper</button><input id="o-wnum" type="number" min="0" placeholder="World #"></div>
           <div class="o-label">Length</div>
-          <div class="o-row" id="o-days">${[1, 3, 7, 14].map(d => `<button class="o-pill ${d === 3 ? "on" : ""}" data-d="${d}">${d} day${d > 1 ? "s" : ""}${d === 14 ? " (as the AI had)" : ""}</button>`).join("")}</div>
+          <div class="o-row" id="o-days">${[1, 3, 7, 14].map(d => `<button class="o-pill ${d === 3 ? "on" : ""}" data-d="${d}">${d} day${d > 1 ? "s" : ""}${d === 14 ? " (as the AI had)" : ""}</button>`).join("")}<input id="o-dnum" type="number" min="1" max="60" placeholder="Custom days"></div>
           <button class="o-btn primary" id="o-start" disabled>Enter the world</button>
           <button class="o-btn ghost small" id="o-help1" style="margin-left:8px">How to play</button>
           <div class="o-status" id="o-status"><span class="dot"></span>Loading...</div>
         </div>
-        <div class="o-card">
-          <h2>Watch an AI agent explore</h2>
+        <div class="o-card o-card-watch">
+          <div class="o-card-head"><span class="o-card-ico">${I_EYE}</span><div><div class="o-kicker">Watch</div><h2>Watch an AI agent explore</h2></div></div>
           <p>See an agent predict, act and take notes in the same visual world. These are the real runs from the paper.</p>
           <div class="o-replays" id="o-replays">${REPLAYS.map(r => `<div class="o-replay" data-r="${r.id}"><div><b>${esc(r.title)}</b><span>${esc(r.sub)}</span></div><span>▶</span></div>`).join("")}</div>
           <div id="o-mine"></div>
@@ -268,7 +272,8 @@ const Home = {
       </div></div>`;
     $$("#o-worlds .o-pill").forEach(b => b.onclick = () => { $$("#o-worlds .o-pill").forEach(x => x.classList.remove("on")); b.classList.add("on"); this.worldChoice = b.dataset.w; $("#o-wnum").value = ""; });
     $("#o-wnum").oninput = e => { $$("#o-worlds .o-pill").forEach(x => x.classList.remove("on")); this.worldChoice = e.target.value; };
-    $$("#o-days .o-pill").forEach(b => b.onclick = () => { $$("#o-days .o-pill").forEach(x => x.classList.remove("on")); b.classList.add("on"); this.days = +b.dataset.d; });
+    $$("#o-days .o-pill").forEach(b => b.onclick = () => { $$("#o-days .o-pill").forEach(x => x.classList.remove("on")); b.classList.add("on"); this.days = +b.dataset.d; $("#o-dnum").value = ""; });
+    $("#o-dnum").oninput = e => { const v = parseInt(e.target.value, 10); $$("#o-days .o-pill").forEach(x => x.classList.remove("on")); this.days = Math.max(1, Math.min(60, v || 3)); };
     $("#o-start").onclick = () => Play.start(this.worldChoice === "random" ? Math.floor(100 + Math.random() * 900000) : Math.max(0, parseInt(this.worldChoice || "0", 10)), this.days);
     $("#o-help1").onclick = () => Help.open("play");
     $("#o-help2").onclick = e => { e.preventDefault(); Help.open("agents"); };
@@ -350,7 +355,7 @@ const Play = {
     history.replaceState(null, "", location.pathname);
     APP.innerHTML = `
       <div class="o-top"><div class="left"><span class="o-badge">World ${world}</span><span class="o-disc">Discoveries: <b id="o-found">0</b></span></div>
-        <div class="left"><button class="o-btn ghost small" id="o-helpbtn">? How it works</button><button class="o-btn ghost small" id="o-menu">Menu</button></div></div>
+        <div class="left"><button class="o-btn ghost small" id="o-helpbtn">${I_HELP} How it works</button><button class="o-btn ghost small" id="o-menu">${I_MENU} Menu</button></div></div>
       <div class="o-main">
         <div><div class="o-stage" id="o-stage"></div><div class="o-tray" id="o-tray"></div></div>
         <div class="o-side"><div class="o-panel">
@@ -549,7 +554,7 @@ const Watch = {
   notebook: null, findings: null, quizzes: [], scorecard: null, tab: "step", total: 0,
   async open(src) {
     stopWatch(); Tour.stop();
-    Object.assign(this, { src, meta: null, events: [], scenes: [], disc: [], pos: 0, playing: true, speed: src.kind === "replay" ? 4 : 1, done: false, notebook: null, findings: null, quizzes: [], scorecard: null, tab: "step", total: 0, ended: false, acc: 0 });
+    Object.assign(this, { src, meta: null, events: [], scenes: [], disc: [], pos: 0, playing: true, speed: 1, done: false, notebook: null, findings: null, quizzes: [], scorecard: null, tab: "step", total: 0, ended: false, acc: 0 });
     if (!Engine.kind) { APP.innerHTML = `<div class="o-status"><span class="dot"></span>Loading the world engine...</div>`; await Engine.init(t => { APP.innerHTML = `<div class="o-status"><span class="dot"></span>${esc(t)}</div>`; }); }
     APP.innerHTML = `<div class="o-status"><span class="dot"></span>Loading the run...</div>`;
     let data;
@@ -603,7 +608,7 @@ const Watch = {
         <span class="o-disc"><b style="color:var(--text)">${esc(label || "")}</b> · world ${this.meta.world}${this.meta.model ? " · " + esc(this.meta.model) : ""}${this.meta.protocol ? " · " + esc(this.meta.protocol) : ""}</span>
         <span class="o-disc">Discoveries: <b id="o-found">0</b></span></div>
         <div class="left">${this.src.kind === "local" && this.meta.live_id ? `<a class="o-btn ghost small" target="_blank" href="${esc(CFG.liveSite)}/ossa?watch=${esc(this.meta.live_id)}">Open live on streetai.org</a>` : ""}
-        <button class="o-btn ghost small" id="o-share">Copy link</button><button class="o-btn ghost small" id="o-helpbtn">?</button><button class="o-btn ghost small" id="o-menu">Menu</button></div></div>
+        <button class="o-btn ghost small" id="o-share">Copy link</button><button class="o-btn ghost small" id="o-helpbtn">${I_HELP} Help</button><button class="o-btn ghost small" id="o-menu">${I_MENU} Menu</button></div></div>
       <div class="o-main">
         <div><div class="o-stage" id="o-stage"></div><div class="o-tray" id="o-tray"></div>
           <div class="o-controls"><button class="o-btn ghost small" id="o-play">Pause</button>

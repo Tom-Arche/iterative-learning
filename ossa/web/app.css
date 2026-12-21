@@ -33,8 +33,21 @@
 .o-card h2 { font-size: 1.3em; margin: 0 0 6px; }
 .o-card p { color: var(--text2); margin: 0 0 14px; font-size: .95em; }
 .o-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; align-items: center; }
-.o-row input { background: #101013; border: 1px solid var(--line2); border-radius: 999px; color: var(--text); padding: 6px 14px; width: 120px; font: inherit; font-size: .86em; }
+.o-row input { background: #101013; border: 1px solid var(--line2); border-radius: 999px; color: var(--text); padding: 6px 14px; width: 130px; font: inherit; font-size: .86em; }
 .o-replays { display: grid; gap: 10px; margin-top: 6px; }
+.o-card { position: relative; overflow: hidden; }
+.o-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; }
+.o-card-play::before { background: linear-gradient(90deg, var(--alien), #5eead4); }
+.o-card-watch::before { background: linear-gradient(90deg, var(--violet), #c4b5fd); }
+.o-card-play { background: linear-gradient(160deg, rgba(45,212,191,.07), var(--card) 45%); }
+.o-card-watch { background: linear-gradient(160deg, rgba(167,139,250,.08), var(--card) 45%); }
+.o-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.o-card-head h2 { margin: 0; }
+.o-card-ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.o-card-play .o-card-ico { background: rgba(45,212,191,.14); color: var(--alien); }
+.o-card-watch .o-card-ico { background: rgba(167,139,250,.14); color: var(--violet); }
+.o-kicker { font-size: .72em; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.o-btn svg { flex: none; }
 .o-replay { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--card2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px 14px; cursor: pointer; transition: border-color .15s; }
 .o-replay:hover { border-color: var(--alien); }
 .o-replay b { display: block; font-size: .95em; }
