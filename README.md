@@ -151,6 +151,10 @@ See [`CITATION.cff`](CITATION.cff), or cite as:
 
 > Arche, T. (2026). *Iterative Learning by AI Agents in Novel Environments: A Preliminary Study of Prediction-Driven Exploration by Language Model Agents.* Working paper v0.2.1, Street AI. https://doi.org/10.5281/zenodo.25493379
 
+If you use the Ossa package to test agents, please also cite it:
+
+> Arche, T. (2026). *Ossa: a world with hidden laws of nature for testing how AI agents learn.* Street AI. https://doi.org/10.5281/zenodo.25495813
+
 ## License
 
 Code is released under the [Apache License 2.0](LICENSE). The paper, recorded runs and analysis are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

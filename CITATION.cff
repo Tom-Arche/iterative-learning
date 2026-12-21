@@ -9,6 +9,13 @@ authors:
     affiliation: Street AI
 version: "0.2.1"
 doi: 10.5281/zenodo.25493379
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25493379
+    description: Working paper v0.2.1 with code, data and analysis
+  - type: doi
+    value: 10.5281/zenodo.25495813
+    description: Ossa package for testing agents
 date-released: 2026-12-21
 url: "https://streetai.org/iterative_learning"
 repository-code: "https://github.com/Tom-Arche/iterative-learning"
