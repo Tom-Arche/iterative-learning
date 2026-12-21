@@ -8,6 +8,8 @@ const CFG = Object.assign({
   pyodideUrl: "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/", liveSite: "https://streetai.org", paperUrl: "https://streetai.org/iterative_learning",
 }, window.OSSA_CONFIG || {});
 const APP = document.getElementById("ossa-app");
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 const PY_FILES = ["__init__", "world", "engine", "env", "keys", "score", "webui"];
 const PLACES = { plain: { x: 120, y: 24, i: "🌾" }, ridge: { x: 36, y: 34, i: "⛰️" }, forest: { x: 108, y: 88, i: "🌲" },
   shore: { x: 172, y: 68, i: "🌊" }, cave: { x: 30, y: 98, i: "🕳️" } };
@@ -281,6 +283,7 @@ const Home = {
     $("#o-help2").onclick = e => { e.preventDefault(); Help.open("agents"); };
     $$(".o-replay").forEach(r => r.onclick = () => Watch.open({ kind: "replay", id: r.dataset.r }));
     $("#o-watchgo").onclick = () => { const v = $("#o-watchid").value.trim(); const m = v.match(/watch=([A-Za-z0-9:_.-]+)/); const id = m ? m[1] : v; if (id) Watch.open(id.startsWith("local:") ? { kind: "local", id: id.slice(6) } : { kind: "live", id }); };
+    toTop();
     this.ready();
   },
   async ready() {
@@ -376,6 +379,7 @@ const Play = {
     this.setupDrops();
     this.addEntry({ intro: true });
     this.render(r.scene);
+    toTop();
     Tour.maybeStart();
   },
   opts() {
@@ -461,7 +465,7 @@ const Play = {
     $("[data-k=skip]", box).onclick = () => done("");
     inp.onkeydown = e => { if (e.key === "Enter") done(inp.value.trim()); if (e.key === "Escape") box.remove(); };
     box.addEventListener("click", e => { if (e.target === box) box.remove(); });
-    setTimeout(() => inp.focus(), 30);
+    setTimeout(() => inp.focus({ preventScroll: true }), 30);
     Tour.event("predict-open");
   },
   async run(cmd, pred) {
@@ -628,6 +632,7 @@ const Watch = {
     $("#o-seek").oninput = e => { this.playing = false; $("#o-play").textContent = "Play"; this.show(+e.target.value, false); };
     $$(".o-tabs button").forEach(b => b.onclick = () => { this.tab = b.dataset.t; $$(".o-tabs button").forEach(x => x.classList.toggle("on", x === b)); this.drawSide(); });
     this.show(0, false);
+    toTop();
   },
   acc: 0,
   tick() {
