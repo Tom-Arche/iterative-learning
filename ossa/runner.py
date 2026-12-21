@@ -93,6 +93,9 @@ def run(env, model, protocol, window=30, notebook_chars=20000, max_turns=5000, s
             continue
         misses = 0
         obs = env.step(p["ACTION"], predict=p.get("PREDICT"))
+        if d:
+            from . import live
+            live.sync(d)
         say(f"  action {env.actions:>4} | day {env.day:>2} | {p['ACTION'][:60]}")
         if env.actions - last_findings_at >= FINDINGS_EVERY:
             want_findings = True

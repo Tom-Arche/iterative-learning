@@ -26,3 +26,6 @@ Repository = "https://github.com/Tom-Arche/iterative-learning"
 
 [tool.setuptools]
 packages = ["ossa"]
+
+[tool.setuptools.package-data]
+ossa = ["web/*", "web/replays/*"]

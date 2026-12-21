@@ -86,6 +86,20 @@ def test_run_folder_round_trip():
         assert ok and not Ossa.load(run).quiz
 
 
+def test_replay_reproduces_paper_run():
+    """Watching a run replays its logged actions; the world must come out identical (paper run B2)."""
+    import json
+    from ossa import webui
+    webui.watch_start(0, 14)
+    env = webui._watch["env"]
+    with open(os.path.join(ROOT, "environments", "ossa", "runs", "B2", "log.jsonl"), encoding="utf-8") as f:
+        for line in f:
+            e = json.loads(line)
+            _, ev = env.E.do(env.st, e["cmd"], e["args"]); env.E.after_action_events(env.st, ev)
+            ev = [["reveal_blackglass"] if list(x) == ["reveal_hidden"] else list(x) for x in ev]
+            assert ev == e["events"], e["n"]
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:
