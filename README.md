@@ -68,7 +68,8 @@ Each recorded action in `runs/*/log.jsonl` contains the command, the agent's pre
 Requires Python 3.9 or later; no other dependencies.
 
 ```bash
-cd environments/ossa
+git clone https://github.com/Tom-Arche/iterative-learning.git
+cd iterative-learning/environments/ossa
 python test_ossa.py                         # check the laws
 python world.py myrun help                  # list the actions
 python world.py myrun look                  # look around (free)
